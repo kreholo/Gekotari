@@ -579,7 +579,7 @@ export const STATIC_TRUST_PAGES = [
       </ul>
 
       <h2>Editoryal Ekip ve İletişim</h2>
-      <p>Gekkotari bağımsız web geliştiricileri ve retro oyun meraklıları tarafından yönetilmektedir. İçerik önerileri, hata bildirimleri, iş birlikleri veya telif talepleri için <a href="/iletisim">İletişim sayfamızı</a> veya <a href="mailto:info@gekkotari.com">info@gekkotari.com</a> e-posta adresini kullanabilirsiniz.</p>
+      <p>Gekkotari bağımsız web geliştiricileri ve retro oyun meraklıları tarafından yönetilmektedir. İçerik önerileri, hata bildirimleri, iş birlikleri veya telif talepleri için <a href="/iletisim">İletişim sayfamızı</a> veya <a href="mailto:gekkotari@gmail.com">gekkotari@gmail.com</a> e-posta adresini kullanabilirsiniz.</p>
     `
   },
   {
@@ -609,7 +609,7 @@ export const STATIC_TRUST_PAGES = [
       <p>Sitemiz statik içerik sunumu, DDoS koruması ve proxy güvenliği için <strong>Cloudflare</strong> ağ altyapısını kullanır. Kötüye kullanım, bot trafiği ve ağ saldırılarını engellemek amacıyla standart geçici erişim başlıkları güvenlik politikaları çerçevesinde işlenebilir.</p>
 
       <h2>5. KVKK Haklarınız ve Veri Silme Talepleri</h2>
-      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında hesabınızın, yorumlarınızın veya kişisel verilerinizin silinmesini istemek ve sorularınızı iletmek için <a href="mailto:info@gekkotari.com">info@gekkotari.com</a> adresine yazabilirsiniz.</p>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında hesabınızın, yorumlarınızın veya kişisel verilerinizin silinmesini istemek ve sorularınızı iletmek için <a href="mailto:gekkotari@gmail.com">gekkotari@gmail.com</a> adresine yazabilirsiniz.</p>
     `
   },
   {
@@ -636,7 +636,7 @@ export const STATIC_TRUST_PAGES = [
       <p>Gekkotari tüm oyunları yayın öncesinde test etse de teknik bakım, öykünücü güncellemeleri veya hak sahiplerinin talepleri doğrultusunda dilediği zaman katalog içeriğini değiştirme veya kaldırma hakkını saklı tutar. Tarayıcı önbelleğinin kullanıcı tarafından temizlenmesinden doğabilecek yerel kayıt kayıplarından site sorumlu tutulamaz.</p>
 
       <h2>5. İletişim</h2>
-      <p>Kullanım şartları hakkında sorularınız için <a href="/iletisim">İletişim sayfamızdan</a> veya <a href="mailto:info@gekkotari.com">info@gekkotari.com</a> üzerinden bize ulaşabilirsiniz.</p>
+      <p>Kullanım şartları hakkında sorularınız için <a href="/iletisim">İletişim sayfamızdan</a> veya <a href="mailto:gekkotari@gmail.com">gekkotari@gmail.com</a> üzerinden bize ulaşabilirsiniz.</p>
     `
   },
   {
@@ -661,13 +661,13 @@ export const STATIC_TRUST_PAGES = [
       </ul>
 
       <h2>3. İnceleme ve Kaldırma Süresi</h2>
-      <p>Geçerli telif bildirimlerinizi <a href="mailto:info@gekkotari.com">info@gekkotari.com</a> adresine veya <a href="/iletisim">İletişim sayfasına</a> ilettiğinizde, talebiniz genellikle <strong>24–48 saat içerisinde</strong> incelenir ve ilgili içerik yayından kalıcı olarak kaldırılır.</p>
+      <p>Geçerli telif bildirimlerinizi <a href="mailto:gekkotari@gmail.com">gekkotari@gmail.com</a> adresine veya <a href="/iletisim">İletişim sayfasına</a> ilettiğinizde, talebiniz genellikle <strong>24–48 saat içerisinde</strong> incelenir ve ilgili içerik yayından kalıcı olarak kaldırılır.</p>
     `
   },
   {
     slug: 'iletisim',
     title: 'İletişim & Destek',
-    metaDesc: 'Gekkotari iletişim bilgileri: oyun istekleri, teknik destek, reklam iş birlikleri ve telif bildirimleri için info@gekkotari.com.',
+    metaDesc: 'Gekkotari iletişim bilgileri: oyun istekleri, teknik destek, reklam iş birlikleri ve telif bildirimleri için gekkotari@gmail.com.',
     bodyHtml: `
       <p><strong>Gekkotari</strong> hakkındaki görüşlerinizi, eklenmesini istediğiniz oyunları, teknik hata bildirimlerinizi veya kurumsal/telif hakları taleplerinizi bize doğrudan iletebilirsiniz.</p>
 
@@ -675,7 +675,7 @@ export const STATIC_TRUST_PAGES = [
         <div class="col-md-6">
           <div class="editorial-faq-item h-100">
             <h5><i class="fas fa-envelope me-2 text-success"></i>E-posta İletişimi</h5>
-            <p>Genel destek, KVKK, telif/DMCA bildirimleri ve iş birlikleri için:<br><a href="mailto:info@gekkotari.com"><strong>info@gekkotari.com</strong></a></p>
+            <p>Genel destek, KVKK, telif/DMCA bildirimleri ve iş birlikleri için:<br><a href="mailto:gekkotari@gmail.com"><strong>gekkotari@gmail.com</strong></a></p>
           </div>
         </div>
         <div class="col-md-6">
@@ -881,7 +881,7 @@ export function renderStaticFooter() {
                 <div class="col-lg-3 col-md-6">
                     <h6 class="footer-title">Destek &amp; İstek</h6>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-envelope"></i> info@gekkotari.com</li>
+                        <li><i class="fas fa-envelope"></i> gekkotari@gmail.com</li>
                         <li><i class="fas fa-globe"></i> gekkotari.com • Web Oyun Portalı</li>
                     </ul>
                     <a href="/iletisim" onclick="openFeedbackModal('Oyun İste', ''); return false;" class="btn btn-sm btn-outline-success mt-1">
@@ -1071,7 +1071,7 @@ export function buildHomepageEditorialHtml(games, categories) {
         </div>
         <div class="editorial-faq-item mb-0">
             <h4>Gekkotari ile ilgili sorularımı veya oyun isteklerimi nasıl iletebilirim?</h4>
-            <p>Üst menüdeki <em>Oyun İste / İletişim</em> butonunu, <a href="/iletisim">İletişim sayfamızı</a> veya <a href="mailto:info@gekkotari.com">info@gekkotari.com</a> adresini kullanarak ekibimize doğrudan ulaşabilirsiniz.</p>
+            <p>Üst menüdeki <em>Oyun İste / İletişim</em> butonunu, <a href="/iletisim">İletişim sayfamızı</a> veya <a href="mailto:gekkotari@gmail.com">gekkotari@gmail.com</a> adresini kullanarak ekibimize doğrudan ulaşabilirsiniz.</p>
         </div>
     </section>`;
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gekkotari-shell-v31';
+const CACHE_NAME = 'gekkotari-shell-v32';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

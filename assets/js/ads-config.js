@@ -9,7 +9,7 @@ window.GEKKOTARI_ADS = {
     enabled: true,
     showPlaceholderWhenEmpty: false,
     vercelAnalytics: false,
-    contactNote: 'Reklam & Sponsorluk: info@gekkotari.com',
+    contactNote: 'Reklam & Sponsorluk: gekkotari@gmail.com',
     slots: {
         home_leaderboard: {
             label: 'Reklam Alanı • 728×90',
@@ -43,5 +43,5 @@ window.GEKKOTARI_ADS = {
 window.GEKKOTARI_FEEDBACK_CONFIG = {
     discordWebhookUrl: '',
     web3formsAccessKey: '',
-    contactEmail: 'info@gekkotari.com'
+    contactEmail: 'gekkotari@gmail.com'
 };

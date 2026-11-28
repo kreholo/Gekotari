@@ -128,6 +128,8 @@ async function runTests() {
   const commonTxt = fs.readFileSync(path.join(ROOT, 'assets/js/common.js'), 'utf8');
   assert.ok(!commonTxt.includes('Admin123'), 'Hardcoded Admin123 password must not exist in common.js');
   assert.ok(!commonTxt.includes('/_vercel/insights/script.js'), 'Vercel analytics script injection must be removed');
+  assert.ok(!commonTxt.includes('info@gekkotari.com'), 'Placeholder email must not exist in common.js');
+  assert.ok(commonTxt.includes('gekkotari@gmail.com'), 'gekkotari@gmail.com missing in common.js');
 
   for (const jsRel of ['assets/js/ads-config.js', 'assets/js/supabase-sync.js', 'assets/js/common.js', 'assets/js/games-data.js']) {
     assertValidJsSyntax(jsRel);
@@ -160,7 +162,9 @@ async function runTests() {
     if (tp.slug === 'gizlilik') {
       assert.ok(tTxt.includes('adssettings.google.com'), 'Privacy policy missing Google AdSense opt-out disclosure');
     }
+    assert.ok(!tTxt.includes('info@gekkotari.com'), `Old placeholder email left in ${tp.slug}.html`);
   }
+  assert.ok(fs.readFileSync(path.join(DIST, 'iletisim.html'), 'utf8').includes('gekkotari@gmail.com'), 'gekkotari@gmail.com missing in iletisim.html');
   console.log(`[PASS] AdSense editorial guides (${GUIDES.length}), category SSR pages (${Object.keys(CATEGORY_META).length}), and trust/policy pages (${STATIC_TRUST_PAGES.length}) passed`);
 
   // 4. Unit tests for Cloudflare Worker SWF proxy allowlist & SSRF defenses

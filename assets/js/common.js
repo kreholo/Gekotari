@@ -311,7 +311,7 @@ function ensureFeedbackModal() {
                         </div>
                     </div>
                     <div class="modal-footer justify-content-between">
-                        <a id="fbMailtoLink" href="mailto:info@gekkotari.com" class="btn btn-outline-secondary btn-sm">
+                        <a id="fbMailtoLink" href="mailto:gekkotari@gmail.com" class="btn btn-outline-secondary btn-sm">
                             <i class="fas fa-envelope me-1"></i>E-posta ile Gönder
                         </a>
                         <button type="submit" class="btn btn-primary-custom px-4">
@@ -409,7 +409,7 @@ function openFeedbackModal(defaultTur = 'Oyun İste', defaultKonu = '') {
     if (defaultTur) turSel.value = defaultTur;
     if (defaultKonu) konuInp.value = defaultKonu;
     const mailto = document.getElementById('fbMailtoLink');
-    const email = (window.GEKKOTARI_FEEDBACK_CONFIG && window.GEKKOTARI_FEEDBACK_CONFIG.contactEmail) || 'info@gekkotari.com';
+    const email = (window.GEKKOTARI_FEEDBACK_CONFIG && window.GEKKOTARI_FEEDBACK_CONFIG.contactEmail) || 'gekkotari@gmail.com';
     mailto.href = `mailto:${email}?subject=${encodeURIComponent('[Gekkotari] ' + (defaultKonu || defaultTur))}`;
     new bootstrap.Modal(document.getElementById('gekkotariFeedbackModal')).show();
 }
@@ -921,7 +921,7 @@ function renderFooter() {
                 <div class="col-lg-3 col-md-6">
                     <h6 class="footer-title">Destek &amp; İstek</h6>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-envelope"></i> info@gekkotari.com</li>
+                        <li><i class="fas fa-envelope"></i> gekkotari@gmail.com</li>
                         <li><i class="fas fa-globe"></i> gekkotari.com • Web Oyun Portalı</li>
                     </ul>
                     <button onclick="openFeedbackModal('Oyun İste', '')" class="btn btn-sm btn-outline-success mt-1">
