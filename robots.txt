@@ -3,5 +3,11 @@ Allow: /
 Disallow: /admin.html
 Disallow: /admin
 Disallow: /api/
+Disallow: /giris.html
+Disallow: /giris
+Disallow: /kayit.html
+Disallow: /kayit
+Disallow: /kutuphane.html
+Disallow: /kutuphane
 
 Sitemap: https://gekkotari.com/sitemap.xml

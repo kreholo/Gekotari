@@ -7,6 +7,7 @@ import worker, {
   handleSwfProxy,
   isAllowedUpstreamUrl,
 } from '../src/worker.js';
+import { CATEGORY_META, GUIDES, STATIC_TRUST_PAGES } from '../scripts/editorial-content.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -118,8 +119,12 @@ async function runTests() {
   }
   const adsTxt = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8');
   assert.ok(adsTxt.includes('pub-7220337370405776'), 'ads.txt publisher ID missing');
-  const indexTxt = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.ok(indexTxt.includes('ca-pub-7220337370405776'), 'index.html AdSense tag missing');
+  const distIndexTxt = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  assert.ok(distIndexTxt.includes('ca-pub-7220337370405776'), 'dist/index.html AdSense tag missing');
+  assert.ok(distIndexTxt.includes('Gekkotari Nedir?'), 'dist/index.html SSR editorial section missing');
+  assert.ok(!/200 (ücretsiz|doğrulanmış)/i.test(distIndexTxt), 'Stale 200 game count found in dist/index.html');
+  assert.ok(!/\breklamsız\b/i.test(distIndexTxt), 'Contradictory reklamsız wording left in dist/index.html');
+
   const commonTxt = fs.readFileSync(path.join(ROOT, 'assets/js/common.js'), 'utf8');
   assert.ok(!commonTxt.includes('Admin123'), 'Hardcoded Admin123 password must not exist in common.js');
   assert.ok(!commonTxt.includes('/_vercel/insights/script.js'), 'Vercel analytics script injection must be removed');
@@ -127,9 +132,38 @@ async function runTests() {
   for (const jsRel of ['assets/js/ads-config.js', 'assets/js/supabase-sync.js', 'assets/js/common.js', 'assets/js/games-data.js']) {
     assertValidJsSyntax(jsRel);
   }
-  console.log('[PASS] Required PWA/SEO files, JS syntax, and security checks passed');
+  console.log('[PASS] Required PWA/SEO files, JS syntax, SSR homepage, and security checks passed');
 
-  // 3. Unit tests for Cloudflare Worker SWF proxy allowlist & SSRF defenses
+  // 3. AdSense content quality, guides, category SSR, & policy compliance checks
+  assert.ok(fs.existsSync(path.join(DIST, 'rehberler.html')), 'dist/rehberler.html missing');
+  for (const guide of GUIDES) {
+    const gp = path.join(DIST, 'rehber', `${guide.slug}.html`);
+    assert.ok(fs.existsSync(gp), `Missing guide page: ${guide.slug}`);
+    const gTxt = fs.readFileSync(gp, 'utf8');
+    assert.ok(gTxt.includes('"@type":"Article"'), `Guide ${guide.slug} missing Article JSON-LD`);
+    assert.ok(gTxt.includes('adsbygoogle.js'), `Guide ${guide.slug} missing AdSense tag`);
+    for (const rg of guide.relatedGames) {
+      assert.ok(slugs.has(rg.slug), `Broken related game slug in guide ${guide.slug}: ${rg.slug}`);
+    }
+  }
+  for (const catMeta of Object.values(CATEGORY_META)) {
+    const cp = path.join(DIST, 'kategori', `${catMeta.slug}.html`);
+    assert.ok(fs.existsSync(cp), `Missing category SSR page: ${catMeta.slug}`);
+    const cTxt = fs.readFileSync(cp, 'utf8');
+    assert.ok(cTxt.includes('editorial-guide-card'), `Category ${catMeta.slug} missing editorial overview`);
+  }
+  for (const tp of STATIC_TRUST_PAGES) {
+    const tPath = path.join(DIST, `${tp.slug}.html`);
+    assert.ok(fs.existsSync(tPath), `Missing trust page: ${tp.slug}.html`);
+    const tTxt = fs.readFileSync(tPath, 'utf8');
+    assert.ok(!tTxt.includes('adsbygoogle.js'), `Policy/contact page ${tp.slug}.html must not load adsbygoogle.js`);
+    if (tp.slug === 'gizlilik') {
+      assert.ok(tTxt.includes('adssettings.google.com'), 'Privacy policy missing Google AdSense opt-out disclosure');
+    }
+  }
+  console.log(`[PASS] AdSense editorial guides (${GUIDES.length}), category SSR pages (${Object.keys(CATEGORY_META).length}), and trust/policy pages (${STATIC_TRUST_PAGES.length}) passed`);
+
+  // 4. Unit tests for Cloudflare Worker SWF proxy allowlist & SSRF defenses
   assert.equal(isAllowedUpstreamUrl('https://archive.org/download/stick-war/Stick%20War.swf'), true);
   assert.equal(isAllowedUpstreamUrl('https://ia801900.us.archive.org/12/items/test/a.swf'), true);
   assert.equal(isAllowedUpstreamUrl('http://archive.org/download/a.swf'), false, 'Must block plaintext HTTP');
@@ -165,7 +199,7 @@ async function runTests() {
   assert.equal(pSsrfRes.status, 400, '/p/* route must enforce upstream allowlist');
   console.log('[PASS] Worker SWF Proxy SSRF / allowlist / CORS unit tests passed');
 
-  // 4. Static pre-rendered dist/oyun/*.html checks & Worker routing fallback tests
+  // 5. Static pre-rendered dist/oyun/*.html SSR body & Worker fallback tests
   assert.ok(fs.existsSync(path.join(DIST, '_headers')), 'dist/_headers missing');
   assert.ok(fs.existsSync(path.join(DIST, 'sitemap.xml')), 'dist/sitemap.xml missing');
 
@@ -173,6 +207,8 @@ async function runTests() {
   assert.ok(fs.existsSync(waterHtmlPath), 'Pre-rendered water-sort-puzzle-3.html missing');
   const gameHtml = fs.readFileSync(waterHtmlPath, 'utf8');
   assert.ok(gameHtml.includes('<title>Water Sort Puzzle 3 Oyna - Gekkotari</title>'), 'Pre-rendered title missing');
+  assert.ok(!gameHtml.includes('Yükleniyor...'), 'Pre-rendered game page still contains Yükleniyor placeholder');
+  assert.ok(gameHtml.includes('id="gameEditorialSection"'), 'Pre-rendered game editorial guide missing');
   assert.ok(gameHtml.includes('<meta property="og:title" content="Water Sort Puzzle 3 Oyna - Gekkotari">'), 'Pre-rendered og:title missing');
   assert.ok(gameHtml.includes('https://gekkotari.com/oyun/water-sort-puzzle-3'), 'Pre-rendered canonical URL missing');
   assert.ok(gameHtml.includes('"@type":"BreadcrumbList"'), 'Pre-rendered BreadcrumbList schema missing');
@@ -197,9 +233,9 @@ async function runTests() {
 
   const notFoundRes = await worker.fetch(new Request('https://gekkotari.com/oyun/olmayan-bir-oyun-xyz'), testEnv);
   assert.equal(notFoundRes.status, 404, 'Unknown game slug must return HTTP 404');
-  console.log(`[PASS] Pre-rendered ${data.oyunlar.length} static game pages, 301 ID redirects, & 404 Worker fallback passed`);
+  console.log(`[PASS] Pre-rendered ${data.oyunlar.length} static SSR game pages, 301 ID redirects, & 404 Worker fallback passed`);
 
-  // 5. Unit tests for Worker notify-feedback origin guard & unconfigured safe status
+  // 6. Unit tests for Worker notify-feedback origin guard & unconfigured safe status
   const badNotify = await handleNotifyFeedback(
     new Request('https://gekkotari.com/api/notify-feedback', {
       method: 'POST',

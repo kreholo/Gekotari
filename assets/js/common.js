@@ -747,9 +747,13 @@ function renderHeader(activePage = 'index.html') {
         `;
     }
 
-    const catDropdownItems = categories.map(k =>
-        `<li><a class="dropdown-item" href="${pageHref('kategori.html?tur=' + encodeURIComponent(k.kategori_adi))}"><i class="${escapeHtml(k.ikon)} me-2"></i>${escapeHtml(k.kategori_adi)}</a></li>`
-    ).join('');
+    const catDropdownItems = categories.map(k => {
+        const slugMap = { Aksiyon: 'aksiyon', Macera: 'macera', Strateji: 'strateji', RPG: 'rpg', Spor: 'spor', 'Yarış': 'yaris', Korku: 'korku', Klasik: 'klasik', 'Simülasyon': 'simulasyon', Bulmaca: 'bulmaca' };
+        const href = (typeof window !== 'undefined' && window.location.protocol !== 'file:' && slugMap[k.kategori_adi])
+            ? `/kategori/${slugMap[k.kategori_adi]}`
+            : pageHref('kategori.html?tur=' + encodeURIComponent(k.kategori_adi));
+        return `<li><a class="dropdown-item" href="${href}"><i class="${escapeHtml(k.ikon)} me-2"></i>${escapeHtml(k.kategori_adi)}</a></li>`;
+    }).join('');
 
     const searchPlaceholder = `${getGames().length} doğrulanmış oyunda ara (Ateş ve Su, Stick War, Feodalizm...)`;
 
@@ -811,6 +815,11 @@ function renderHeader(activePage = 'index.html') {
                     <li class="nav-item">
                         <a class="nav-link" href="${pageHref('kategori.html?mod=' + encodeURIComponent('2 Kişilik'))}">
                             <i class="fas fa-user-friends me-1"></i> 2 Kişilik
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link ${activePage === 'rehberler' ? 'active' : ''}" href="${pageHref('rehberler')}">
+                            <i class="fas fa-book-open me-1"></i> Rehberler
                         </a>
                     </li>
                     <li class="nav-item">
@@ -894,17 +903,19 @@ function renderFooter() {
                     <ul class="footer-links">
                         <li><a href="${pageHref('index.html')}">Ana Sayfa</a></li>
                         <li><a href="${pageHref('kategori.html')}">Tüm Oyunlar</a></li>
-                        <li><a href="${pageHref('kategori.html?mod=' + encodeURIComponent('2 Kişilik'))}">2 Kişilik Oyunlar</a></li>
-                        <li><a href="${pageHref('kutuphane.html')}">Kütüphanem</a></li>
+                        <li><a href="${pageHref('rehberler')}">Oyun Rehberleri</a></li>
+                        <li><a href="${pageHref('kategori/aksiyon')}">Aksiyon Oyunları</a></li>
+                        <li><a href="${pageHref('kategori/strateji')}">Strateji Oyunları</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h6 class="footer-title">Kurumsal &amp; Yasal</h6>
                     <ul class="footer-links">
-                        <li><a href="${pageHref('sayfa.html?slug=hakkimizda')}">Hakkımızda</a></li>
-                        <li><a href="${pageHref('sayfa.html?slug=gizlilik')}">Gizlilik &amp; Çerez Politikası</a></li>
-                        <li><a href="${pageHref('sayfa.html?slug=kullanim-sartlari')}">Kullanım Şartları</a></li>
-                        <li><a href="${pageHref('sayfa.html?slug=telif-dmca')}">Telif Hakları / DMCA</a></li>
+                        <li><a href="${pageHref('hakkimizda')}">Hakkımızda</a></li>
+                        <li><a href="${pageHref('gizlilik')}">Gizlilik &amp; Çerez Politikası</a></li>
+                        <li><a href="${pageHref('kullanim-sartlari')}">Kullanım Şartları</a></li>
+                        <li><a href="${pageHref('telif-dmca')}">Telif Hakları / DMCA</a></li>
+                        <li><a href="${pageHref('iletisim')}">İletişim &amp; Destek</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-3 col-md-6">

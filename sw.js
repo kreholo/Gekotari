@@ -1,13 +1,17 @@
-const CACHE_NAME = 'gekkotari-shell-v30';
+const CACHE_NAME = 'gekkotari-shell-v31';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/kategori.html',
+  '/rehberler',
+  '/hakkimizda',
+  '/gizlilik',
+  '/iletisim',
   '/404.html',
-  '/assets/css/style.css?v=14',
+  '/assets/css/style.css?v=15',
   '/assets/js/ads-config.js?v=13',
   '/assets/js/supabase-sync.js?v=12',
-  '/assets/js/common.js?v=25',
+  '/assets/js/common.js?v=26',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/apple-touch-icon.png',

@@ -1,22 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gekkotari.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://gekkotari.com/index.html</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://gekkotari.com/kategori.html</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://gekkotari.com/sayfa.html?slug=hakkimizda</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gekkotari.com/sayfa.html?slug=gizlilik</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gekkotari.com/sayfa.html?slug=kullanim-sartlari</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://gekkotari.com/sayfa.html?slug=telif-dmca</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Aksiyon</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Macera</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Strateji</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=RPG</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Spor</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Yar%C4%B1%C5%9F</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Korku</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Klasik</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Sim%C3%BClasyon</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://gekkotari.com/kategori.html?tur=Bulmaca</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehberler</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gekkotari.com/hakkimizda</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gekkotari.com/gizlilik</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gekkotari.com/kullanim-sartlari</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gekkotari.com/telif-dmca</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gekkotari.com/iletisim</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gekkotari.com/rehber/ruffle-nedir-flash-oyunlar-nasil-calisir</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehber/ates-ve-su-tum-bolumler-ve-taktikler</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehber/en-iyi-2-kisilik-klavye-oyunlari</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehber/papas-serisi-mukemmel-siparis-rehberi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehber/kule-savunma-bloons-ve-kingdom-rush-taktikleri</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehber/en-iyi-strateji-ve-ordulu-savas-oyunlari</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehber/klasik-bulmaca-ve-zeka-oyunlari-rehberi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/rehber/tarayici-oyunlarinda-performans-ve-kayit-rehberi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/aksiyon</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/macera</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/strateji</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/rpg</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/spor</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/yaris</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/korku</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/klasik</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/simulasyon</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gekkotari.com/kategori/bulmaca</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://gekkotari.com/oyun/ates-ve-su-1-orman-tapinagi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://gekkotari.com/oyun/red-ball-1-kirmizi-top-1</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://gekkotari.com/oyun/bomb-it-1-2-kisilik-bombaci-robotlar-1</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

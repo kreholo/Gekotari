@@ -1229,3 +1229,104 @@ body.cinema-mode .game-stage-card {
     gap: 14px;
     flex-wrap: wrap;
 }
+
+/* --- EDİTORYAL REHBER & TEKNİK BİLGİ KARTLARI --- */
+.editorial-guide-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+}
+
+.editorial-article h2 {
+    color: var(--primary-bright);
+    font-size: 1.32rem;
+    font-weight: 800;
+    margin-top: 1.65rem;
+    margin-bottom: 0.75rem;
+}
+
+.editorial-article h3 {
+    color: #fff;
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.editorial-article p,
+.editorial-article li {
+    color: var(--text-secondary);
+    line-height: 1.72;
+    font-size: 0.97rem;
+}
+
+.editorial-article a {
+    color: var(--primary-bright);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.editorial-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: rgba(12, 19, 16, 0.72);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.editorial-table th,
+.editorial-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(36, 54, 47, 0.8);
+    text-align: left;
+    vertical-align: top;
+}
+
+.editorial-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 34%;
+    background: rgba(20, 32, 28, 0.65);
+}
+
+.editorial-faq-item {
+    background: rgba(12, 19, 16, 0.68);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+}
+
+.editorial-faq-item h4,
+.editorial-faq-item h5 {
+    color: #fff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.editorial-faq-item p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.guide-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.guide-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
